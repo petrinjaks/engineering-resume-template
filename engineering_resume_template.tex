@@ -1,0 +1,222 @@
+%!TEX TS-program = xelatex
+%!TEX encoding = UTF-8 Unicode
+% Engineering Resume Template
+%
+% Adapted from the Awesome-CV resume template by Claud D. Park and
+% contributors: https://github.com/posquit0/Awesome-CV
+% Upstream version used: commit 8b850b477803a929a6dd74a74e3d5ab6b735d869
+%
+% This adaptation substantially changes the page geometry, typography,
+% palette, header, section treatment, entry structure, and spacing controls.
+% It is distributed under CC BY-SA 4.0:
+% https://creativecommons.org/licenses/by-sa/4.0/
+%
+% All names, organizations, projects, contact details, and achievements below
+% are fictional sample content intended only to demonstrate the template.
+
+\documentclass[11pt,a4paper]{awesome-cv}
+
+\geometry{left=1.5cm,top=1cm,right=1.5cm,bottom=1cm,footskip=0.5cm}
+
+% Centralized identity fields: replace these to begin a new resume.
+\newcommand*{\cvfullname}{Jordan Taylor}
+\newcommand*{\cvheadline}{Thermal Systems Engineer}
+\newcommand*{\cvcity}{Rotterdam, Netherlands}
+\newcommand*{\cvphone}{+31 20 000 0000}
+\newcommand*{\cvemail}{jordan.taylor@example.com}
+
+% Restrained engineering palette.
+\definecolor{EngineeringNavy}{HTML}{244A64}
+\definecolor{EngineeringText}{HTML}{2F3438}
+\definecolor{EngineeringMuted}{HTML}{5C646B}
+\colorlet{awesome}{EngineeringNavy}
+\colorlet{darktext}{EngineeringText}
+\colorlet{text}{EngineeringText}
+\colorlet{graytext}{EngineeringMuted}
+\colorlet{lighttext}{EngineeringMuted}
+\colorlet{sectiondivider}{EngineeringNavy}
+\hypersetup{hidelinks}
+
+% Typography.
+\newfontfamily\organizationfont{Source Sans 3 Semibold}
+\renewcommand*{\sectionstyle}[1]{{%
+  \fontsize{14pt}{16pt}\bodyfont\bfseries\upshape\color{EngineeringNavy}#1}}
+\renewcommand*{\paragraphstyle}{%
+  \fontsize{11pt}{13pt}\bodyfont\mdseries\upshape\color{EngineeringText}}
+\renewcommand*{\entrytitlestyle}[1]{{%
+  \fontsize{11.5pt}{12.5pt}\bodyfont\bfseries\upshape\color{EngineeringText}#1}}
+\newcommand*{\entryorganizationstyle}[1]{{%
+  \fontsize{11pt}{12pt}\organizationfont\upshape\color{EngineeringText}#1}}
+\renewcommand*{\descriptionstyle}[1]{{%
+  \fontsize{11pt}{13pt}\bodyfont\mdseries\upshape\color{EngineeringText}#1}}
+
+% Shared typography for every date and location.
+\newcommand*{\entrymetastyle}[1]{{%
+  \fontsize{11pt}{12pt}\bodyfont\mdseries\itshape\color{EngineeringMuted}#1}}
+\renewcommand*{\entrydatestyle}[1]{\entrymetastyle{#1}}
+\renewcommand*{\entrylocationstyle}[1]{\entrymetastyle{#1}}
+
+% Centralized spacing controls.
+\newlength{\cvsectionbeforeskip}
+\newlength{\cvsectionafterskip}
+\newlength{\cventrydescriptionskip}
+\newlength{\cventryafterskip}
+\newlength{\cvitemtopsep}
+\newlength{\cvitemsep}
+\newlength{\cventryrightcolumnwidth}
+\newcommand*{\cventryarraystretch}{0.88}
+\setlength{\cvsectionbeforeskip}{3.7mm}
+\setlength{\cvsectionafterskip}{1.2mm}
+\setlength{\cventrydescriptionskip}{0.1mm}
+\setlength{\cventryafterskip}{2.3mm}
+\setlength{\cvitemtopsep}{0em}
+\setlength{\cvitemsep}{0.25mm}
+\setlength{\cventryrightcolumnwidth}{5.3cm}
+\setlength{\parskip}{0pt}
+
+% Section treatment inspired by Awesome-CV.
+\renewcommand*{\cvsection}[1]{%
+  \vspace{\cvsectionbeforeskip}%
+  \phantomsection
+  \noindent\sectionstyle{\strut #1}%
+  \hspace{0.75em}%
+  {\color{EngineeringNavy}\vhrulefill{0.55pt}}%
+  \par
+  \vspace{\cvsectionafterskip}%
+  \color{EngineeringText}%
+}
+
+% Shared entry: role/degree, organization, location, date, description block.
+\newcommand*{\engineeringentry}[5]{%
+  \noindent
+  \begingroup
+  \renewcommand*{\arraystretch}{\cventryarraystretch}%
+  \setlength{\tabcolsep}{0pt}%
+  \setlength{\extrarowheight}{0pt}%
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}L{\textwidth - \cventryrightcolumnwidth}R{\cventryrightcolumnwidth}}
+    \entrytitlestyle{#1} & \entrydatestyle{#4} \\
+    \entryorganizationstyle{#2} & \entrylocationstyle{#3}
+  \end{tabular*}%
+  \endgroup\par
+  \vspace{\cventrydescriptionskip}%
+  #5%
+  \vspace{\cventryafterskip}%
+}
+
+\newenvironment{entryitems}{%
+  \begin{itemize}[
+    leftmargin=1.35em,
+    label=\textbullet,
+    topsep=\cvitemtopsep,
+    itemsep=\cvitemsep,
+    parsep=0pt,
+    partopsep=0pt]
+}{%
+  \end{itemize}%
+}
+
+\newcommand*{\entryitem}[1]{\item \descriptionstyle{#1}}
+\newcommand*{\entryprose}[1]{{\descriptionstyle{#1}\par}}
+
+% Plain, icon-free header.
+\newcommand*{\makeengineeringheader}{%
+  \begin{center}
+    {\fontsize{22pt}{22pt}\headerfont\bfseries\color{EngineeringText}\cvfullname}\par
+    \vspace{0.2em}
+    {\fontsize{12.5pt}{14.5pt}\headerfont\mdseries\upshape\color{EngineeringNavy}%
+      \cvheadline}\par
+    \vspace{0.5em}
+    {\fontsize{11pt}{13pt}\bodyfont\mdseries\color{EngineeringText}%
+      \cvcity\enspace\textperiodcentered\enspace
+      \cvphone\enspace\textperiodcentered\enspace
+      \href{mailto:\cvemail}{\cvemail}}\par
+  \end{center}
+}
+
+\begin{document}
+\pagestyle{empty}
+\color{EngineeringText}
+
+\makeengineeringheader
+
+\cvsection{Summary}
+{\paragraphstyle
+Thermal systems engineer focused on building energy performance, heat-transfer equipment and low-carbon retrofit design. Uses simulation, experiments and field measurements to turn energy targets into validated system improvements.}
+
+\cvsection{Professional Experience}
+\engineeringentry
+  {Thermal Systems Engineer}
+  {Bluehaven Energy Solutions}
+  {Rotterdam, Netherlands}
+  {Jan 2024--Present}
+  {\begin{entryitems}
+    \entryitem{Design hydronic heating and cooling systems for commercial buildings, lowering modeled peak demand by 18\% across six active projects.}
+    \entryitem{Size heat exchangers, pumps and piping networks using load calculations and steady-state simulations.}
+    \entryitem{Lead commissioning reviews and compare measured performance with design targets at 12 sites.}
+  \end{entryitems}}
+\engineeringentry
+  {Building Energy Analyst}
+  {Harbor Climate Consulting}
+  {Utrecht, Netherlands}
+  {Sep 2021--Dec 2023}
+  {\begin{entryitems}
+    \entryitem{Modeled annual energy use for 20 commercial properties and identified 1.8 GWh in potential yearly savings.}
+    \entryitem{Conducted HVAC audits and evaluated retrofit packages with payback periods below five years.}
+    \entryitem{Presented investment scenarios to facility managers and supported selection of measures for implementation.}
+  \end{entryitems}}
+\engineeringentry
+  {Thermal Engineering Intern}
+  {Delta Heat Transfer Laboratory}
+  {Delft, Netherlands}
+  {Feb 2021--Aug 2021}
+  {\begin{entryitems}
+    \entryitem{Instrumented a closed-loop test rig with 14 temperature and pressure sensors to characterize compact heat exchangers.}
+    \entryitem{Automated uncertainty calculations and report generation in Python, cutting analysis time by 80\%.}
+  \end{entryitems}}
+
+\cvsection{Education}
+\engineeringentry
+  {Master of Science in Sustainable Energy Technology}
+  {Example Institute of Technology}
+  {Delft, Netherlands}
+  {Aug 2021}
+  {\entryprose{\textbf{Thesis:} Experimental Evaluation of Phase-Change Materials for Passive Thermal Storage}
+   \entryprose{Designed a laboratory test rig and compared the charging performance of three encapsulation geometries.}}
+\engineeringentry
+  {Bachelor of Science in Energy Engineering}
+  {Northern Institute of Applied Sciences}
+  {Utrecht, Netherlands}
+  {Jul 2019}
+  {}
+
+\cvsection{Skills}
+{\paragraphstyle
+\textbf{Thermal engineering:} heat transfer, thermodynamics, HVAC design, heat exchanger sizing\par
+\textbf{Simulation and analysis:} ANSYS Fluent, EnergyPlus, Engineering Equation Solver, MATLAB\par
+\textbf{Programming and reporting:} Python, SQL, Git, LaTeX}
+
+\cvsection{Leadership and Service}
+\engineeringentry
+  {Volunteer Energy Advisor}
+  {Community Retrofit Clinic}
+  {Rotterdam, Netherlands}
+  {2022--Present}
+  {\begin{entryitems}
+    \entryitem{Review utility data with up to eight residents per session and explain practical, low-cost efficiency measures.}
+  \end{entryitems}}
+\engineeringentry
+  {Treasurer}
+  {University Cycling Club}
+  {Delft, Netherlands}
+  {2018--2020}
+  {\begin{entryitems}
+    \entryitem{Managed an annual budget of EUR 18,000 and introduced monthly reporting that reduced reimbursement time by 40\%.}
+  \end{entryitems}}
+
+\cvsection{Languages}
+{\paragraphstyle
+Dutch: Native\enspace\textperiodcentered\enspace
+English: Full professional proficiency\enspace\textperiodcentered\enspace
+French: Working proficiency}
+
+\end{document}

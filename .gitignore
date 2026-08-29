@@ -1,0 +1,17 @@
+# XeLaTeX intermediates
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.xdv
+/*.pdf
+
+# Keep the verified example PDF, ignore other build products.
+build/*
+!build/engineering_resume_template.pdf
+
+# Common editor and operating-system files
+.DS_Store
+Thumbs.db
+*.swp
