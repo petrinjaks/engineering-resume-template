@@ -6,20 +6,48 @@ A restrained, single-column A4 resume template for engineers and technical profe
 
 [![Preview of the fictional engineering resume](assets/engineering_resume_template_preview.png)](build/engineering_resume_template.pdf)
 
-The defaults follow the [MIT Mechanical Engineering Communication Lab resume guidance](https://mitcommlab.mit.edu/meche/commkit/cv-resume/): clear hierarchy, appropriate-tense action verbs, concrete evidence and quantified impact.
+The layout applies format-focused guidance from the [MIT Mechanical Engineering Communication Lab](https://mitcommlab.mit.edu/meche/commkit/cv-resume/): readable 11-point type, clear hierarchy, consistent formatting, and whitespace and bullets that make the page easy to skim.
+
+## Requirements
+
+- A TeX distribution with XeLaTeX, such as MiKTeX or TeX Live.
+- Source Sans 3 and Roboto available to XeLaTeX.
+- The LaTeX packages required by `awesome-cv.cls`; a full TeX installation normally includes them or can install them through its package manager.
+
+This template requires XeLaTeX and does not support pdfLaTeX. The build scripts verify these prerequisites but do not install system software or fonts.
 
 ## Use the template
 
-1. Install a TeX distribution with XeLaTeX and the Source Sans 3 font.
-2. Edit the identity fields and fictional entries in `engineering_resume_template.tex`.
-3. Compile twice:
+1. Edit the identity fields and fictional entries in `engineering_resume_template.tex`.
+2. Compile from the repository root with the script for your operating system:
+
+Windows:
+
+```powershell
+.\build.cmd
+```
+
+macOS or Linux:
 
 ```sh
-xelatex -interaction=nonstopmode -file-line-error -output-directory=build engineering_resume_template.tex
+sh build.sh
+```
+
+Alternatively, run XeLaTeX directly:
+
+```sh
 xelatex -interaction=nonstopmode -file-line-error -output-directory=build engineering_resume_template.tex
 ```
 
 The PDF is written to `build/engineering_resume_template.pdf`.
+
+## Customize
+
+- Identity and contact details: edit the centralized `\cvfullname`, `\cvheadline`, `\cvcity`, `\cvphone` and `\cvemail` commands.
+- Accent color: change `EngineeringNavy`; the supporting text colors are defined beside it.
+- Page margins: adjust the single `\geometry` declaration.
+- Vertical rhythm: adjust the lengths under `Centralized spacing controls`.
+- Entries and bullet lists: use `\engineeringentry`, `entryitems`, `\entryitem` and `\entryprose` to preserve consistent alignment and spacing.
 
 ## License
 
