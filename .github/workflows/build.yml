@@ -1,0 +1,86 @@
+name: Build
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # The example resume fits on one page. Raise this if your resume is longer.
+  MAX_PAGES: 1
+
+jobs:
+  build:
+    name: XeLaTeX on TeX Live
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    # Full TeX Live, including the Source Sans 3 and Roboto fonts the template uses.
+    container: texlive/texlive:latest
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+
+      - name: Build the PDF
+        run: sh build.sh
+
+      - name: Install PDF tools
+        run: |
+          apt-get update
+          apt-get install --yes --no-install-recommends poppler-utils
+
+      - name: Check the PDF
+        run: |
+          set -eu
+          pdf=build/engineering_resume_template.pdf
+          info=$(pdfinfo "$pdf")
+          printf '%s\n' "$info"
+
+          pages=$(printf '%s\n' "$info" | awk '/^Pages:/ {print $2}')
+          case "$pages" in
+            ''|*[!0-9]*)
+              echo "::error::Could not read the page count of $pdf."
+              exit 1
+              ;;
+          esac
+          if [ "$pages" -gt "$MAX_PAGES" ]; then
+            echo "::error::The PDF has $pages pages but MAX_PAGES is $MAX_PAGES. Shorten the content, or raise MAX_PAGES in .github/workflows/build.yml if a longer resume is intended."
+            exit 1
+          fi
+
+          for field in Title Author; do
+            if ! printf '%s\n' "$info" | grep -q "^$field: *[^ ]"; then
+              echo "::error::The PDF has no $field metadata."
+              exit 1
+            fi
+          done
+
+          text=$(mktemp)
+          pdftotext -enc UTF-8 "$pdf" "$text"
+          if [ ! -s "$text" ]; then
+            echo "::error::No text could be extracted from the PDF."
+            exit 1
+          fi
+          # U+2011 (non-breaking hyphen), written as its UTF-8 bytes.
+          if grep -qF "$(printf '\342\200\221')" "$text"; then
+            echo "::error::Hyphens extract from the PDF as U+2011 instead of '-'. Check that XeTeXgenerateactualtext is still enabled in the template."
+            exit 1
+          fi
+
+          echo "PDF checks passed: $pages page(s), metadata present, hyphens extract as plain text."
+
+      - name: Upload the PDF
+        uses: actions/upload-artifact@v7
+        with:
+          name: engineering_resume_template
+          path: build/engineering_resume_template.pdf
+          if-no-files-found: error
