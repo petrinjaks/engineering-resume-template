@@ -30,6 +30,21 @@ jobs:
       - name: Check out the repository
         uses: actions/checkout@v7
 
+      # TeX Live also ships Type 1 copies of its fonts. They share PostScript names
+      # with the OpenType files but lack the full names awesome-cv.cls asks for, and
+      # XeTeX keeps whichever copy it sees first. Hiding them from fontconfig avoids
+      # 'The font "Source Sans 3 Light Italic" cannot be found'.
+      - name: Hide Type 1 fonts from fontconfig
+        run: |
+          set -eu
+          conf=/etc/fonts/conf.d/09-texlive-fonts.conf
+          sed -i '/fonts\/type1</d' "$conf"
+          cat "$conf"
+          if fc-list --format '%{file}\n' | grep -q '/texlive/.*\.pfb$'; then
+            echo "::error::TeX Live Type 1 fonts are still visible to fontconfig. Update this step to match $conf."
+            exit 1
+          fi
+
       - name: Build the PDF
         run: sh build.sh
 
