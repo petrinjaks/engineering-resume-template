@@ -16,6 +16,11 @@
 
 \documentclass[11pt,a4paper]{awesome-cv}
 
+% Provides \Needspace, which keeps section headings with their content.
+\usepackage{needspace}
+% Make hyphens and other characters copy out of the PDF as typed.
+\XeTeXgenerateactualtext=1
+
 \geometry{left=1.5cm,top=1cm,right=1.5cm,bottom=1cm,footskip=0.5cm}
 
 % Centralized identity fields: replace these to begin a new resume.
@@ -35,7 +40,10 @@
 \colorlet{graytext}{EngineeringMuted}
 \colorlet{lighttext}{EngineeringMuted}
 \colorlet{sectiondivider}{EngineeringNavy}
-\hypersetup{hidelinks}
+\hypersetup{
+  hidelinks,
+  pdftitle={\cvfullname{} -- \cvheadline},
+  pdfauthor={\cvfullname}}
 
 % Typography.
 \newfontfamily\organizationfont{Source Sans 3 Semibold}
@@ -76,17 +84,21 @@
 
 % Section treatment inspired by Awesome-CV.
 \renewcommand*{\cvsection}[1]{%
+  % Start a new page unless the heading and one line of content still fit.
+  \Needspace{\dimexpr\cvsectionbeforeskip+\cvsectionafterskip+2\baselineskip\relax}%
   \vspace{\cvsectionbeforeskip}%
   \phantomsection
   \noindent\sectionstyle{\strut #1}%
   \hspace{0.75em}%
   {\color{EngineeringNavy}\vhrulefill{0.55pt}}%
-  \par
+  \par\nobreak
   \vspace{\cvsectionafterskip}%
   \color{EngineeringText}%
+  \nobreak
 }
 
 % Shared entry: role/degree, organization, location, date, description block.
+% The header rows stay on the same page as the first line of the description.
 \newcommand*{\engineeringentry}[5]{%
   \noindent
   \begingroup
@@ -97,9 +109,10 @@
     \entrytitlestyle{#1} & \entrydatestyle{#4} \\
     \entryorganizationstyle{#2} & \entrylocationstyle{#3}
   \end{tabular*}%
-  \endgroup\par
+  \endgroup\par\nobreak
   \vspace{\cventrydescriptionskip}%
   #5%
+  \allowbreak
   \vspace{\cventryafterskip}%
 }
 
@@ -107,6 +120,7 @@
   \begin{itemize}[
     leftmargin=1.35em,
     label=\textbullet,
+    beginpenalty=10000,
     topsep=\cvitemtopsep,
     itemsep=\cvitemsep,
     parsep=0pt,
@@ -115,8 +129,10 @@
   \end{itemize}%
 }
 
-\newcommand*{\entryitem}[1]{\item \descriptionstyle{#1}}
-\newcommand*{\entryprose}[1]{{\descriptionstyle{#1}\par}}
+% \leavevmode starts the paragraph before the color change, so no page break
+% can fall between an entry header and its first description line.
+\newcommand*{\entryitem}[1]{\item \leavevmode\descriptionstyle{#1}}
+\newcommand*{\entryprose}[1]{{\leavevmode\descriptionstyle{#1}\par}}
 
 % Plain, icon-free header.
 \newcommand*{\makeengineeringheader}{%

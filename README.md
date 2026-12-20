@@ -12,7 +12,7 @@ The layout applies format-focused guidance from the [MIT Mechanical Engineering 
 
 - A TeX distribution with XeLaTeX, such as MiKTeX or TeX Live.
 - Source Sans 3 and Roboto available to XeLaTeX.
-- The LaTeX packages required by `awesome-cv.cls`; a full TeX installation normally includes them or can install them through its package manager.
+- The LaTeX packages required by `awesome-cv.cls`, plus `needspace`; a full TeX installation normally includes them or can install them through its package manager.
 
 This template requires XeLaTeX and does not support pdfLaTeX. The build scripts verify these prerequisites but do not install system software or fonts.
 
