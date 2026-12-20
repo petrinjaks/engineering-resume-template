@@ -41,6 +41,12 @@ xelatex -interaction=nonstopmode -file-line-error -output-directory=build engine
 
 The PDF is written to `build/engineering_resume_template.pdf`.
 
+## Continuous integration
+
+[![Build](https://github.com/petrinjaks/engineering-resume-template/actions/workflows/build.yml/badge.svg)](https://github.com/petrinjaks/engineering-resume-template/actions/workflows/build.yml)
+
+GitHub Actions builds the template with XeLaTeX on TeX Live for every pull request and every push to `main` (`.github/workflows/build.yml`), and attaches the built PDF to the run as an artifact. The run fails if the build breaks, the PDF is longer than one page, the PDF title or author is missing, or hyphens no longer extract as plain text. If your resume is longer than one page, raise `MAX_PAGES` in the workflow.
+
 ## Customize
 
 - Identity and contact details: edit the centralized `\cvfullname`, `\cvheadline`, `\cvcity`, `\cvphone` and `\cvemail` commands.
